@@ -15,10 +15,12 @@ git remote add upstream https://codeberg.org/nichu42/mammouth-model-explorer.git
 git fetch upstream
 ```
 
-Create branch, then merge the new changes:
+Create branch, then merge the new changes from upstream into `pages`:
 
 ```bash
-git checkout -b update-from-upsteam
+git fetch # origin
+git fetch upsteam
+git checkout pages # origin
 git merge upstream/pages
 ```
 
