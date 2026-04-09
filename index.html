@@ -699,8 +699,8 @@ function syncSortUI() {
   document.getElementById('sortColSelect').value = sortCol;
   document.getElementById('sortDirLabel').textContent = sortAsc ? 'Asc' : 'Desc';
   document.getElementById('sortDirIcon').innerHTML = sortAsc
-    ? '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'
-    : '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="19 12 12 5 5 12"/>';
+    ? '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="19 12 12 5 5 12"/>'
+    : '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>';
 }
 syncSortUI();
 document.getElementById('refreshBtn').addEventListener('click', fetchModels);
