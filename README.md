@@ -1,15 +1,8 @@
 # 🦣 Mammouth API Model Explorer
 
-(courtesy of [nichu42](https://codeberg.org/nichu42/mammouth-model-explorer))
+([nichu42](https://codeberg.org/nichu42/mammouth-model-explorer) originated the project)
 
-Browse the AI models available on [Mammouth AI API](https://mammouth.ai), with live pricing and context window data.
-
-👉 **[Open the live app](https://mammouth-ai.codeberg.page/mammouth-model-explorer/)**
-
-## Technical Notes
-
-This is a single self-contained HTML file with no build step, no dependencies,
-and no tracking. It runs entirely in the browser.
+Browse the AI models available on [Mammouth AI API](https://mammouth-ai.codeberg.page/mammouth-model-explorer/), with live pricing and context window data.
 
 ## Dev
 
@@ -28,6 +21,11 @@ Create branch, then merge the new changes:
 git checkout -b update-from-upsteam
 git merge upstream/pages
 ```
+
+## Technical Notes
+
+This is a single self-contained HTML file with no build step, no dependencies,
+and no tracking. It runs entirely in the browser.
 
 ## License
 
