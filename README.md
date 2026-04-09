@@ -12,7 +12,6 @@ Add the upstream repository with:
 
 ```bash
 git remote add upstream https://codeberg.org/nichu42/mammouth-model-explorer.git
-git fetch upstream
 ```
 
 Create branch, then merge the new changes from upstream into `pages`:
@@ -23,6 +22,8 @@ git fetch upsteam
 git checkout pages # origin
 git merge upstream/pages
 ```
+
+**Logos** — The Mammouth AI logos are used with kind permission from Mammouth AI.
 
 ## Technical Notes
 
