@@ -267,6 +267,9 @@
     .summary { grid-template-columns: 1fr 1fr; }
     .card-value { font-size: 1rem; }
     .toolbar { gap: 0.5rem; }
+    .search-wrap { flex: 1 1 100%; min-width: 0; }
+    #sortColSelect { flex: 1; min-width: 0; }
+    #sortDirBtn { flex-shrink: 0; }
   }
 </style>
 </head>
@@ -315,6 +318,20 @@
       </button>
     </div>
     <select class="filter-select" id="providerFilter"><option value="">All providers</option></select>
+    <select class="filter-select" id="sortColSelect">
+      <option value="id">Sort: Model ID</option>
+      <option value="provider">Sort: Provider</option>
+      <option value="max_input">Sort: Max Input</option>
+      <option value="max_output">Sort: Max Output</option>
+      <option value="input_cost">Sort: Input Cost</option>
+      <option value="output_cost">Sort: Output Cost</option>
+    </select>
+    <button class="btn" id="sortDirBtn" title="Toggle sort direction">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sortDirIcon">
+        <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+      </svg>
+      <span id="sortDirLabel">Asc</span>
+    </button>
     <span class="result-count" id="resultCount"></span>
   </div>
 
@@ -645,6 +662,7 @@ function render() {
     th.addEventListener('click', () => {
       const col = th.dataset.col;
       sortCol === col ? (sortAsc = !sortAsc) : (sortCol = col, sortAsc = true);
+      syncSortUI();
       render();
     });
   });
@@ -666,6 +684,25 @@ document.getElementById('providerFilter').addEventListener('change', e => {
   providerFilter = e.target.value;
   render();
 });
+document.getElementById('sortColSelect').addEventListener('change', e => {
+  sortCol = e.target.value;
+  sortAsc = true;
+  syncSortUI();
+  render();
+});
+document.getElementById('sortDirBtn').addEventListener('click', () => {
+  sortAsc = !sortAsc;
+  syncSortUI();
+  render();
+});
+function syncSortUI() {
+  document.getElementById('sortColSelect').value = sortCol;
+  document.getElementById('sortDirLabel').textContent = sortAsc ? 'Asc' : 'Desc';
+  document.getElementById('sortDirIcon').innerHTML = sortAsc
+    ? '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'
+    : '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="19 12 12 5 5 12"/>';
+}
+syncSortUI();
 document.getElementById('refreshBtn').addEventListener('click', fetchModels);
 
 fetchModels();
