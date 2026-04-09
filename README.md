@@ -1,29 +1,19 @@
-# 🦣 Mammouth Model Explorer
+# 🦣 Mammouth API Model Explorer
 
-An unofficial, independent tool for browsing the AI models available on
-[Mammouth AI](https://mammouth.ai), with live pricing and context window data.
+(courtesy of [nichu42](https://codeberg.org/nichu42))
 
-👉 **[Open the live app](https://nichu42.codeberg.page/mammouth-model-explorer/)**
+Browse the AI models available on [Mammouth AI](https://mammouth.ai), with live pricing and context window data.
 
----
+👉 **[Open the live app](https://mammouth-ai.codeberg.page/mammouth-model-explorer/)**
 
 ## Features
 
-- 📡 Live data fetched directly from the public Mammouth AI API
+- 📡 Live data fetched directly from the public Mammouth AI API `/public/models`
 - 🔍 Search and filter models by name or provider
 - 📊 Sortable table with input/output costs and context window sizes
 - 📋 Click any model ID to copy it to clipboard
 - 🌗 Light / Dark / Auto theme toggle
 - 📱 Responsive — works on mobile too
-
-## Disclaimer
-
-This project is **not affiliated with, endorsed by, or connected to Mammouth AI**
-in any way. All data is fetched live from the public API at
-`api.mammouth.ai/public/models` and presented for informational purposes only.
-No liability is accepted for the accuracy, completeness, or timeliness of the
-information shown. Always verify pricing and model details directly with
-[Mammouth AI](https://mammouth.ai) before making any decisions.
 
 ## Technical Notes
 
