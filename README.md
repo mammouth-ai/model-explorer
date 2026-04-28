@@ -2,7 +2,7 @@
 
 ([nichu42](https://codeberg.org/nichu42/mammouth-model-explorer) originated the project)
 
-Browse the AI models available on [Mammouth AI API](https://mammouth-ai.codeberg.page/mammouth-model-explorer/), with live pricing and context window data.
+Browse the AI models available on [Mammouth AI API](https://model-explorer.mammouth.ai), with live pricing and context window data.
 
 ## Dev
 
