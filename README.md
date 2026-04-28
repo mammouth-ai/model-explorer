@@ -23,8 +23,6 @@ git checkout pages # origin
 git merge upstream/pages
 ```
 
-**Logos** — The Mammouth AI logos are used with kind permission from Mammouth AI.
-
 ## Technical Notes
 
 This is a single self-contained HTML file with no build step, no dependencies,
