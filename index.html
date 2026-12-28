@@ -499,6 +499,7 @@ async function fetchModels() {
 
     allModels = (json.data || []).map(m => ({
       id:          m.id,
+      mode:        m.model_info?.mode ?? null,
       provider:    detectProvider(m.id),
       max_input:   m.model_info?.max_input_tokens  ?? null,
       max_output:  m.model_info?.max_output_tokens ?? null,
@@ -537,10 +538,11 @@ function buildProviderFilter() {
 
 /* ── Summary cards ──────────────────────────────────────────────── */
 function buildSummary() {
+  const statModels = allModels.filter(m => !['evaluation', 'embedding', 'image_generation'].includes(m.mode));
   const total    = allModels.length;
-  const byInput  = allModels.filter(m => m.input_cost  != null && !m.id.toLowerCase().includes('embedding')).sort((a,b) => a.input_cost  - b.input_cost);
-  const byOutput = allModels.filter(m => m.output_cost != null && !m.id.toLowerCase().includes('embedding')).sort((a,b) => a.output_cost - b.output_cost);
-  const byCtx    = allModels.filter(m => m.max_input   != null).sort((a,b) => b.max_input   - a.max_input);
+  const byInput  = statModels.filter(m => m.input_cost  != null).sort((a,b) => a.input_cost  - b.input_cost);
+  const byOutput = statModels.filter(m => m.output_cost != null).sort((a,b) => a.output_cost - b.output_cost);
+  const byCtx    = statModels.filter(m => m.max_input   != null).sort((a,b) => b.max_input   - a.max_input);
 
   const cheapIn  = byInput[0]  || null;
   const cheapOut = byOutput[0] || null;
